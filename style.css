@@ -71,7 +71,7 @@ h1 { font-size: 1.05rem; margin: 0; color: var(--muted); font-weight: 600; lette
 .pill.disrupted { background: var(--pill-ko); color: var(--ko); }
 .pill.unknown { background: var(--pill-unk); color: var(--unk); }
 
-.maps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+.maps { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 14px 0; }
 .btn {
   display: flex; flex-direction: column; justify-content: center; min-height: 64px; padding: 10px 14px;
   background: var(--brand); color: #fff; text-decoration: none; border-radius: 14px;

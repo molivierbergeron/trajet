@@ -28,7 +28,7 @@ Le fichier `worker/worker.js` (fonction `decide`) contient cette logique ; `npm 
 | Je veux changer… | Où | Quoi |
 |---|---|---|
 | mon adresse de départ | sur le téléphone | lien « Adresse de départ » en bas de la page (jamais dans le code : le site est public) |
-| la destination des boutons Maps | `config.js` | `metroDestination`, `remDestination` |
+| la destination du bouton Maps | `config.js` | `destination` |
 | le compteur GoatCounter | `config.js` | `goatcounter: 'https://TONCODE.goatcounter.com/count'` |
 | l'adresse du relais | `config.js` | `apiUrl` |
 | ma clé STM | Cloudflare → ton Worker → Settings → Variables | `STM_API_KEY` (secret). **Jamais dans un fichier du dépôt.** |
@@ -87,4 +87,4 @@ Fraîcheur : iOS ne permet pas de rafraîchir en continu en arrière-plan. La pa
 
 ## Limites à connaître
 - La page REM est lue comme une page web : si rem.info change de design, la page affichera « inconnu » (et recommandera le métro) jusqu'à ce qu'on ajuste `parseRem`.
-- Google Maps ne permet pas d'imposer un parcours : les deux boutons visent la station McGill (métro) et la station REM McGill. Vérifie sur ton téléphone qu'ils ouvrent bien ce que tu attends.
+- Google Maps ne permet pas d'imposer un parcours : le bouton « Voir les trajets » ouvre Maps vers McGill et Maps propose lui-même métro et REM. (Deux boutons, un par station, donnaient les mêmes trajets : essayé le 13 déc.)
