@@ -7,8 +7,8 @@
  "status": "actif",
  "version": "Version 1 · branchée sur son relais",
  "plan": {
-  "version": 2,
-  "updated_at": "2026-12-13T12:50",
+  "version": 3,
+  "updated_at": "2026-12-13T13:20",
   "updated_by": "Claude",
   "priorities_validated": false,
   "changes": [
@@ -20,31 +20,36 @@
    {
     "version": 2,
     "date": "2026-12-13",
-    "summary": "Décision prise : tout le travail vit dans Trajet (relais, tests et mode d'emploi de la notification y sont déjà). Fiche de suivi, règles Umbrella et kit Clarity ajoutés au repo."
+    "summary": "Décision prise : tout vit dans Trajet (page, relais, tests, règles) ; Trajet est branché sur Umbrella."
+   },
+   {
+    "version": 3,
+    "date": "2026-12-13",
+    "summary": "Fiche de suivi, règle Umbrella et kit Clarity ajoutés au repo Trajet (en attente de fusion)."
    }
   ]
  },
  "posture": {
   "verdict": "Valider sur le terrain",
-  "why": "La version 1 est faite, branchée, et son code a maintenant une maison active. Deux choses restent à voir en vrai : comment la STM annonce une vraie panne (on n'a vu que l'état normal) et si les boutons Maps ouvrent la bonne station."
+  "why": "La version 1 est faite et branchée. Deux choses restent à voir en vrai : comment la STM annonce une vraie panne (on n'a vu que l'état normal) et si les boutons Maps ouvrent la bonne station."
  },
  "doing": "La page affiche la recommandation du jour. On attend une vraie panne et un essai sur ton téléphone pour confirmer que tout tient.",
- "headline": "« Métro ou REM ? » est fini en version 1 et son code vit maintenant dans Trajet. Reste à essayer les boutons Maps sur ton téléphone et à voir une vraie panne.",
+ "headline": "« Métro ou REM ? » est en ligne en version 1 et tout vit maintenant dans Trajet. Reste à la vérifier avec une vraie panne.",
  "resume": [
   "La page lit l'état du métro (STM) et du REM, puis affiche une des sept réponses : « Au choix », « Prends le métro », « Prends le REM », ligne bleue perturbée, les deux touchés, ou une préférence quand une source est muette.",
   "Les règles de décision ont été testées sur 243 combinaisons de pannes ; seul l'état normal a été vu en vrai.",
   "Le design a été choisi parmi trois maquettes (vert, rouge et mauve). Un compteur d'usage est branché.",
-  "Transit (l'atelier privé) est archivé. Tout le travail se fait désormais dans Trajet : page, relais, tests, mode d'emploi de la notification iPhone, fiche de suivi et règles de travail."
+  "Tout vit maintenant dans Trajet (public) : la page, le relais et ses tests, la fiche et les règles de travail. Aucune clé ni adresse dans le dépôt ; Transit est archivé."
  ],
  "links": [
   {
-   "label": "Code sur GitHub (Trajet)",
-   "url": "https://github.com/molivierbergeron/trajet",
-   "kind": "code"
+   "label": "Ouvrir la page",
+   "url": "https://molivierbergeron.github.io/trajet/",
+   "kind": "app"
   },
   {
-   "label": "Ancien atelier (Transit, archivé)",
-   "url": "https://github.com/molivierbergeron/transit",
+   "label": "Code sur GitHub (Trajet)",
+   "url": "https://github.com/molivierbergeron/trajet",
    "kind": "code"
   }
  ],
@@ -191,13 +196,13 @@
      "initiatives": [
       {
        "id": "tj-rappel",
-       "title": "Notification du matin, seulement quand ça ne va pas (Raccourcis iPhone)",
-       "status": "à faire",
+       "title": "Notification du matin (Raccourcis iPhone)",
+       "status": "plus tard",
        "owner": "marco",
        "benefit": "experience",
-       "phase": "proto",
-       "effort": "XS",
-       "detail": "Le mode d'emploi est écrit dans le README (lun-ven, 8 h 15 ; silence quand tout est « Au choix »). Il reste à créer le raccourci sur ton iPhone."
+       "phase": "amelioration",
+       "effort": "S",
+       "detail": "Le relais sait déjà fournir une phrase unique. Il reste à créer l'automatisation dans l'app Raccourcis, après deux semaines d'usage."
       }
      ]
     }
@@ -206,11 +211,11 @@
   {
    "id": "O3",
    "title": "Garder le relais et ses tests en vie",
-   "why": "Le relais (le cerveau du produit) et ses tests ne sont que dans Transit, archivé : plus personne ne peut les modifier simplement.",
+   "why": "Le relais est le cerveau du produit : il doit vivre dans un repo actif pour qu'on puisse corriger la lecture à la première panne.",
    "benefit": "fiabilite",
    "measure": "Le code du relais a une maison active",
-   "now": "Relais et tests dans Trajet, actif",
-   "target": "Le relais et ses tests vivent dans un repo actif (fait)",
+   "now": "Dans Trajet, avec ses tests (32 réussis)",
+   "target": "Le relais et ses tests vivent dans un repo actif",
    "strategies": [
     {
      "id": "O3.S1",
@@ -220,15 +225,15 @@
      "initiatives": [
       {
        "id": "tj-maison",
-       "title": "Déplacer le relais et ses tests dans Trajet",
+       "title": "Décider où vit le travail de Trajet, puis y déplacer le relais et ses tests",
        "status": "fait",
        "owner": "marco",
        "benefit": "fiabilite",
        "phase": "proto",
        "effort": "S",
-       "detail": "Trajet est public et ne contient que la page. Le relais n'a aucune clé dans son code (la clé STM vit chez Cloudflare).",
+       "detail": "Choisi le 13 déc. : tout dans Trajet. Le relais n'a aucune clé dans son code (la clé STM vit chez Cloudflare).",
        "done_on": "2026-12-13",
-       "result": "Le relais et ses 32 tests vivent dans Trajet, déclaré source de vérité ; Transit est archivé."
+       "result": "Tout est dans Trajet : page, relais, tests et règles ; Transit est archivé."
       },
       {
        "id": "tj-branche",
@@ -240,40 +245,20 @@
        "effort": "S",
        "detail": "C'est ce qui évite que Claude travaille sur le produit sans mettre le tableau de bord à jour.",
        "done_on": "2026-12-13",
-       "result": "Trajet contient sa fiche, la règle Umbrella dans ses consignes et le kit Clarity."
+       "result": "Trajet a sa fiche, ses règles Umbrella et le Kit Clarity."
       }
      ]
     }
    ]
   }
  ],
- "decisions": [
-  {
-   "id": "dec:tj-maison",
-   "question": "Où vit désormais le travail de « Métro ou REM ? » ?",
-   "stakes": "Trajet est public et ne contient que la page, par choix (aucune adresse, aucun historique). Y ajouter le relais, la fiche de suivi et les règles de travail les rend visibles de tous : ni clé ni adresse, mais du texte de travail. Sans maison pour le relais, il ne pourra plus être corrigé.",
-   "options": [
-    "Tout dans Trajet (page, relais, fiche, règles)",
-    "Trajet = page seule ; un repo privé neuf pour le reste",
-    "Trajet = page + fiche et règles minimales ; relais laissé dans Transit archivé"
-   ],
-   "recommendation": "Tout dans Trajet : une seule maison, déjà celle que tu as choisie. Le relais n'a aucun secret dans son code ; seul le contenu de la fiche est à garder sans adresse.",
-   "minutes": 2,
-   "unblocks": [
-    "tj-maison",
-    "tj-branche"
-   ],
-   "status": "prise",
-   "decided_on": "2026-12-13",
-   "answer": "Tout dans Trajet (page, relais, tests, fiche, règles)."
-  }
- ],
+ "decisions": [],
  "packages": [],
  "opportunities": [],
  "next": {
-  "type": "action",
-  "ref": "tj-maps",
-  "why": "Deux minutes sur ton téléphone pour confirmer que les boutons Maps ouvrent la bonne station."
+  "type": "toi",
+  "ref": "tj-panne",
+  "why": "C'est la seule chose qu'aucun test ne peut prouver : le vrai texte d'une panne STM."
  },
  "chain": [
   {
@@ -305,6 +290,11 @@
  "history": [
   {
    "date": "2026-12-13",
+   "title": "Brancher Trajet sur Umbrella : fiche de suivi, règle Umbrella, kit Clarity",
+   "pr": null
+  },
+  {
+   "date": "2026-12-13",
    "title": "README : mode d'emploi de la notification iPhone",
    "pr": null
   },
@@ -326,9 +316,9 @@
  ],
  "git": {
   "last_human_commit": {
-   "sha": "75d0260",
+   "sha": "5f820dd",
    "date": "2026-12-13",
-   "subject": "README : mode d'emploi de la notification iPhone"
+   "subject": "Brancher Trajet sur Umbrella : fiche de suivi, règle Umbrella, kit Clarity"
   }
  }
 }
