@@ -285,80 +285,35 @@
  "history": [
   {
    "date": "2026-12-13",
-   "title": "Export public : mots interdits passés en argument",
+   "title": "Fiche : reprend la fiche publiée dans Umbrella et ferme les décisions réglées (tout dans Trajet, branché sur Umbrella)",
    "pr": null
   },
   {
    "date": "2026-12-13",
-   "title": "Retire l'adresse du site (saisie sur le téléphone) et ajoute l'export public",
+   "title": "Inscrit trajet dans Umbrella : fiche de statut, Kit Clarity, adresse de la page corrigée",
    "pr": null
   },
   {
    "date": "2026-12-13",
-   "title": "Pas de données : « Préférence métro / REM »",
+   "title": "Ajoute le relais, les tests et la doc : trajet devient la source de vérité",
    "pr": null
   },
   {
    "date": "2026-12-13",
-   "title": "Cartes mauves : « Préférence métro » / « Préférence REM »",
-   "pr": null
-  },
-  {
-   "date": "2026-12-13",
-   "title": "Pas de données sur un trajet : recommander celui qui fonctionne",
+   "title": "Add files via upload",
    "pr": null
   },
   {
    "date": "2026-12-13",
    "title": "Version 1 : Métro ou REM ?",
    "pr": null
-  },
-  {
-   "date": "2026-12-13",
-   "title": "Version 1 : « Au choix », « Prends le … », rouge et mauve, sans préférence",
-   "pr": null
-  },
-  {
-   "date": "2026-12-13",
-   "title": "Maquettes : option A avec 3 palettes de couleurs",
-   "pr": null
-  },
-  {
-   "date": "2026-12-13",
-   "title": "Maquettes de design v2 (3 directions, 6 situations)",
-   "pr": null
-  },
-  {
-   "date": "2026-12-13",
-   "title": "Brancher la page sur le relais déployé (trajet-check.mo-bergeron.workers.dev)",
-   "pr": null
-  },
-  {
-   "date": "2026-12-13",
-   "title": "Maquettes de 3 options de design et règles de travail (CLAUDE.md)",
-   "pr": null
-  },
-  {
-   "date": "2026-12-13",
-   "title": "Design : « Au choix » quand tout est normal, couleur distincte pour « pas de données »",
-   "pr": null
-  },
-  {
-   "date": "2026-12-13",
-   "title": "Brancher la lecture de l'API STM i3 v2 et le compteur GoatCounter",
-   "pr": null
-  },
-  {
-   "date": "2026-12-13",
-   "title": "Version 1 : page « Métro ou REM ? », relais Cloudflare et tests",
-   "pr": null
   }
  ],
  "git": {
   "last_human_commit": {
-   "sha": "2ac15e5",
+   "sha": "37b0ace",
    "date": "2026-12-13",
-   "subject": "Export public : mots interdits passés en argument"
+   "subject": "Fiche : reprend la fiche publiée dans Umbrella et ferme les décisions réglées (tout dans Trajet, branché sur Umbrella)"
   }
  }
 }
