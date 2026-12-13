@@ -7,8 +7,8 @@
  "status": "actif",
  "version": "Version 1 · branchée sur son relais",
  "plan": {
-  "version": 3,
-  "updated_at": "2026-12-13T13:20",
+  "version": 4,
+  "updated_at": "2026-12-13T17:58",
   "updated_by": "Claude",
   "priorities_validated": false,
   "changes": [
@@ -25,15 +25,20 @@
    {
     "version": 3,
     "date": "2026-12-13",
-    "summary": "Fiche de suivi, règle Umbrella et kit Clarity ajoutés au repo Trajet (en attente de fusion)."
+    "summary": "Fiche de suivi, règle Umbrella et kit Clarity ajoutés au repo Trajet."
+   },
+   {
+    "date": "2026-12-13",
+    "summary": "Les deux boutons Maps donnaient les mêmes trajets : remplacés par un seul bouton « Voir les trajets ».",
+    "version": 4
    }
   ]
  },
  "posture": {
   "verdict": "Valider sur le terrain",
-  "why": "La version 1 est faite et branchée. Deux choses restent à voir en vrai : comment la STM annonce une vraie panne (on n'a vu que l'état normal) et si les boutons Maps ouvrent la bonne station."
+  "why": "La version 1 est faite et branchée. Une chose reste à voir en vrai : comment la STM annonce une vraie panne (on n'a vu que l'état normal)."
  },
- "doing": "La page affiche la recommandation du jour. On attend une vraie panne et un essai sur ton téléphone pour confirmer que tout tient.",
+ "doing": "La page affiche la recommandation du jour. On attend une vraie panne pour confirmer que la lecture tient.",
  "headline": "« Métro ou REM ? » est en ligne en version 1 et tout vit maintenant dans Trajet. Reste à la vérifier avec une vraie panne.",
  "resume": [
   "La page lit l'état du métro (STM) et du REM, puis affiche une des sept réponses : « Au choix », « Prends le métro », « Prends le REM », ligne bleue perturbée, les deux touchés, ou une préférence quand une source est muette.",
@@ -137,13 +142,14 @@
       },
       {
        "id": "tj-maps",
-       "title": "Vérifier sur ton téléphone que les boutons Maps ouvrent la bonne station",
-       "status": "à faire",
-       "owner": "marco",
+       "title": "Boutons Maps : un seul bouton « Voir les trajets »",
+       "status": "fait",
+       "owner": "ia",
        "benefit": "precision",
        "phase": "proto",
        "effort": "XS",
-       "detail": "Un essai de deux minutes : un bouton vise la station de métro McGill, l'autre la station REM McGill."
+       "done_on": "2026-12-13",
+       "result": "Ton essai l'a montré : deux boutons (métro, REM) donnaient exactement les mêmes trajets. Remplacés par un seul bouton qui laisse Google Maps proposer métro et REM en direct."
       }
      ]
     }
@@ -290,6 +296,16 @@
  "history": [
   {
    "date": "2026-12-13",
+   "pr": null,
+   "title": "Un seul bouton Maps « Voir les trajets » (les deux donnaient les mêmes trajets)"
+  },
+  {
+   "date": "2026-12-13",
+   "pr": null,
+   "title": "Fiche Trajet : alignée sur le tableau de bord (v3)"
+  },
+  {
+   "date": "2026-12-13",
    "title": "Brancher Trajet sur Umbrella : fiche de suivi, règle Umbrella, kit Clarity",
    "pr": null
   },
@@ -316,9 +332,9 @@
  ],
  "git": {
   "last_human_commit": {
-   "sha": "5f820dd",
+   "sha": "bde3087",
    "date": "2026-12-13",
-   "subject": "Brancher Trajet sur Umbrella : fiche de suivi, règle Umbrella, kit Clarity"
+   "subject": "Fiche Trajet : alignée sur le tableau de bord (v3)"
   }
  }
 }

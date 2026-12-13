@@ -9,11 +9,10 @@ window.CONFIG = {
 
   // Adresse de départ : PAS dans ce fichier (il est public). Elle se saisit une fois sur le téléphone
   // (lien « Adresse de départ » en bas de la page) et reste sur ce téléphone seulement.
-  // Option 1 : on vise la station de métro McGill ; option 2 : la station REM McGill.
-  // (Google Maps ne permet pas d'imposer un parcours ; viser la bonne station
-  //  est le meilleur moyen de le forcer. À vérifier une fois sur ton téléphone.)
-  metroDestination: 'Station de métro McGill, Montréal, QC',
-  remDestination: 'Station REM McGill, Montréal, QC',
+  // Destination du bouton « Voir les trajets ». Google Maps ne permet pas d'imposer métro ou REM :
+  // il propose lui-même les meilleurs trajets en direct. (Essayé le 13 déc. : deux destinations
+  // McGill donnaient exactement les mêmes trajets, d'où un seul bouton.)
+  destination: 'Station de métro McGill, Montréal, QC',
 
   // Compteur GoatCounter : l'adresse complète de ton compteur,
   // ex. 'https://TONCODE.goatcounter.com/count'. Vide = pas de compteur.

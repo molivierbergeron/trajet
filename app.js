@@ -33,14 +33,14 @@
     return 'https://www.google.com/maps/dir/?api=1&travelmode=transit' +
       '&origin=' + encodeURIComponent(store('home') || '') + '&destination=' + encodeURIComponent(dest);
   }
-  [['map-metro', C.metroDestination], ['map-rem', C.remDestination]].forEach(function (x) {
-    var a = $(x[0]);
-    a.href = mapsUrl(x[1]);
+  (function () {
+    var a = $('map-go');
+    a.href = mapsUrl(C.destination);
     a.addEventListener('click', function (e) {
       if (!store('home') && !askHome()) { e.preventDefault(); return; }   // pas d'adresse : on ne part pas
-      a.href = mapsUrl(x[1]);
+      a.href = mapsUrl(C.destination);
     });
-  });
+  })();
   $('home-btn').addEventListener('click', function () { askHome(); });
 
   // --- Rendu ---------------------------------------------------------------

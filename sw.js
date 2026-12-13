@@ -1,6 +1,6 @@
 // Service worker : garde la « coquille » de la page pour un chargement rapide.
 // Il ne touche JAMAIS aux appels vers le relais (autre adresse) : l'état est toujours en direct.
-const CACHE = 'metro-ou-rem-v3';
+const CACHE = 'metro-ou-rem-v4';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png'];
 
 self.addEventListener('install', (e) => {
