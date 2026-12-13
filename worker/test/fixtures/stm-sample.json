@@ -1,0 +1,436 @@
+{
+ "header": {
+  "timestamp": 1797176709
+ },
+ "alerts": [
+  {
+   "active_periods": {
+    "start": 1773687600,
+    "end": null
+   },
+   "cause": null,
+   "effect": null,
+   "informed_entities": [
+    {
+     "route_short_name": "10"
+    },
+    {
+     "direction_id": "S"
+    },
+    {
+     "stop_code": "53046"
+    }
+   ],
+   "header_texts": [
+    {
+     "language": "fr",
+     "text": "Votre arrêt"
+    },
+    {
+     "language": "en",
+     "text": "Your stop"
+    }
+   ],
+   "description_texts": [
+    {
+     "language": "fr",
+     "text": "Cet arrêt est annulé en raison d'une situation indépendante de notre volonté, à partir du 16 mars 2026 à 15h00 pour une durée indéterminée à 18h30."
+    },
+    {
+     "language": "en",
+     "text": "This stop is cancelled due to a situation beyond our control, from March 16 2026 at 15h00 for an indefinite period at 18h30."
+    }
+   ]
+  },
+  {
+   "active_periods": {
+    "start": 1789728840,
+    "end": null
+   },
+   "cause": null,
+   "effect": null,
+   "informed_entities": [
+    {
+     "route_short_name": "10"
+    },
+    {
+     "direction_id": "S"
+    },
+    {
+     "stop_code": "51825"
+    },
+    {
+     "stop_code": "51860"
+    }
+   ],
+   "header_texts": [
+    {
+     "language": "fr",
+     "text": "Votre arrêt"
+    },
+    {
+     "language": "en",
+     "text": "Your stop"
+    }
+   ],
+   "description_texts": [
+    {
+     "language": "fr",
+     "text": "Cet arrêt est annulé en raison de travaux, à partir du 18 septembre 2026 à 06h54 jusqu'à la fin des travaux."
+    },
+    {
+     "language": "en",
+     "text": "This stop is cancelled due to roadworks, from September 18 2026 at 06h54 until the end of the roadworks."
+    }
+   ]
+  },
+  {
+   "active_periods": {
+    "start": 1773687600,
+    "end": null
+   },
+   "cause": null,
+   "effect": null,
+   "informed_entities": [
+    {
+     "route_short_name": "10"
+    },
+    {
+     "direction_id": "S"
+    }
+   ],
+   "header_texts": [
+    {
+     "language": "fr",
+     "text": "Votre ligne"
+    },
+    {
+     "language": "en",
+     "text": "Your line"
+    }
+   ],
+   "description_texts": [
+    {
+     "language": "fr",
+     "text": "Certains arrêts sont annulés, déplacés ou relocalisés.\n51825 (De Lorimier / de Bellechasse)\n51860 (De Lorimier / Rosemont)\n53046 (De Maisonneuve / De Lorimier)"
+    },
+    {
+     "language": "en",
+     "text": "Some stops are cancelled, moved or relocated.\n51825 (De Lorimier / de Bellechasse)\n51860 (De Lorimier / Rosemont)\n53046 (De Maisonneuve / De Lorimier)"
+    }
+   ]
+  },
+  {
+   "active_periods": {
+    "start": 1788859800,
+    "end": 1838152800
+   },
+   "cause": null,
+   "effect": null,
+   "informed_entities": [
+    {
+     "route_short_name": "5"
+    },
+    {
+     "stop_code": "10552"
+    }
+   ],
+   "header_texts": [
+    {
+     "language": "fr",
+     "text": "Votre arrêt"
+    },
+    {
+     "language": "en",
+     "text": "Your stop"
+    }
+   ],
+   "description_texts": [
+    {
+     "language": "fr",
+     "text": "L'édicule A est fermé jusqu'à l'hiver 2028 en raison de travaux de réfection. <a class=\"external\" href=\"https://www.stm.info/fr/infos/etat-du-service/travaux/fabre?utm_campaign=mip&utm_source=travauxfabre&utm_medium=horairesstm\" target=\"_blank\">Consultez les impacts.</a>"
+    },
+    {
+     "language": "en",
+     "text": "The building entrance A is closed until winter 2028 due to major renovation work. <a class=\"external\" href=\"https://www.stm.info/en/info/service-updates/stm-works/fabre?utm_campaign=mip&utm_source=travauxfabre&utm_medium=horairesstm\" target=\"_blank\">View the impacts.</a>"
+    }
+   ]
+  },
+  {
+   "active_periods": {
+    "start": 1775554200,
+    "end": 1806444000
+   },
+   "cause": null,
+   "effect": null,
+   "informed_entities": [
+    {
+     "route_short_name": "2"
+    },
+    {
+     "stop_code": "10254"
+    }
+   ],
+   "header_texts": [
+    {
+     "language": "fr",
+     "text": "Votre arrêt"
+    },
+    {
+     "language": "en",
+     "text": "Your stop"
+    }
+   ],
+   "description_texts": [
+    {
+     "language": "fr",
+     "text": "L'accès D situé au 605, rue Belmont est fermé pour une durée indéterminée afin d’améliorer la sécurité et l’entretien de la station. L’accès le plus près est situé à 220 mètres au 601, avenue Viger Ouest."
+    },
+    {
+     "language": "en",
+     "text": "Entrance D located at 605 Belmont Street is closed indefinitely to improve the safety and maintenance of the station. The nearest entrance is located 220 meters away at 601 Viger West Avenue."
+    }
+   ]
+  },
+  {
+   "active_periods": {
+    "start": 1774863000,
+    "end": 1806444000
+   },
+   "cause": null,
+   "effect": null,
+   "informed_entities": [
+    {
+     "route_short_name": "5"
+    },
+    {
+     "stop_code": "10546"
+    }
+   ],
+   "header_texts": [
+    {
+     "language": "fr",
+     "text": "Votre arrêt"
+    },
+    {
+     "language": "en",
+     "text": "Your stop"
+    }
+   ],
+   "description_texts": [
+    {
+     "language": "fr",
+     "text": "L'accès B situé du côté est du boulevard Saint-Laurent au 7333, Saint-Laurent est fermé pour une durée indéterminée afin d’améliorer la sécurité et l’entretien de la station. L’accès le plus près est situé à 35 mètres au 7300, Saint-Laurent."
+    },
+    {
+     "language": "en",
+     "text": "Entrance B, located on the East side of Saint-Laurent Boulevard at 7333 Saint-Laurent, is closed indefinitely to improve the safety and maintenance of the station. The nearest entrance is located 35 meters away at 7300 Saint-Laurent."
+    }
+   ]
+  },
+  {
+   "active_periods": {
+    "start": 1775554200,
+    "end": 1806444000
+   },
+   "cause": null,
+   "effect": null,
+   "informed_entities": [
+    {
+     "route_short_name": "1"
+    },
+    {
+     "stop_code": "10140"
+    }
+   ],
+   "header_texts": [
+    {
+     "language": "fr",
+     "text": "Votre arrêt"
+    },
+    {
+     "language": "en",
+     "text": "Your stop"
+    }
+   ],
+   "description_texts": [
+    {
+     "language": "fr",
+     "text": "L'accès situé au 690, boulevard De Maisonneuve Ouest est fermé pour une durée indéterminée afin d’améliorer la sécurité et l’entretien de la station. L’accès le plus près est situé à 60 mètres au 640, boulevard De Maisonneuve Ouest."
+    },
+    {
+     "language": "en",
+     "text": "The entrance located at 690 De Maisonneuve Boulevard is closed indefinitely to improve the safety and maintenance of the station. The nearest entrance is located 60 meters away at 640 De Maisonneuve Boulevard."
+    }
+   ]
+  },
+  {
+   "active_periods": {
+    "start": 1762164000,
+    "end": 1806379260
+   },
+   "cause": null,
+   "effect": null,
+   "informed_entities": [
+    {
+     "route_short_name": "1"
+    },
+    {
+     "stop_code": "10134"
+    }
+   ],
+   "header_texts": [
+    {
+     "language": "fr",
+     "text": "Votre arrêt"
+    },
+    {
+     "language": "en",
+     "text": "Your stop"
+    }
+   ],
+   "description_texts": [
+    {
+     "language": "fr",
+     "text": "L'accès B situé dans le Square Cabot au 2322, rue Sainte-Catherine Ouest est fermé pour une durée indéterminée afin d’améliorer la sécurité et l’entretien de la station. L’accès le plus près est situé à 200 mètres au 3015, boul. de Maisonneuve Ouest."
+    },
+    {
+     "language": "en",
+     "text": "Entrance B located in Cabot Square at 2322 Sainte-Catherine St. West is closed indefinitely to improve the safety and maintenance of the station. The nearest entrance is located 200 meters away at 3015, Maisonneuve Blvd. West."
+    }
+   ]
+  },
+  {
+   "active_periods": {
+    "start": 1796988540,
+    "end": null
+   },
+   "cause": null,
+   "effect": null,
+   "informed_entities": [
+    {
+     "route_short_name": "2"
+    }
+   ],
+   "header_texts": [
+    {
+     "language": "fr",
+     "text": "Votre ligne"
+    },
+    {
+     "language": "en",
+     "text": "Your line"
+    }
+   ],
+   "description_texts": [
+    {
+     "language": "fr",
+     "text": "Service normal du métro"
+    },
+    {
+     "language": "en",
+     "text": "Normal métro service"
+    }
+   ]
+  },
+  {
+   "active_periods": {
+    "start": 1796967960,
+    "end": null
+   },
+   "cause": null,
+   "effect": null,
+   "informed_entities": [
+    {
+     "route_short_name": "1"
+    }
+   ],
+   "header_texts": [
+    {
+     "language": "fr",
+     "text": "Votre ligne"
+    },
+    {
+     "language": "en",
+     "text": "Your line"
+    }
+   ],
+   "description_texts": [
+    {
+     "language": "fr",
+     "text": "Service normal du métro"
+    },
+    {
+     "language": "en",
+     "text": "Normal métro service"
+    }
+   ]
+  },
+  {
+   "active_periods": {
+    "start": 1796733840,
+    "end": null
+   },
+   "cause": null,
+   "effect": null,
+   "informed_entities": [
+    {
+     "route_short_name": "5"
+    }
+   ],
+   "header_texts": [
+    {
+     "language": "fr",
+     "text": "Votre ligne"
+    },
+    {
+     "language": "en",
+     "text": "Your line"
+    }
+   ],
+   "description_texts": [
+    {
+     "language": "fr",
+     "text": "Service normal du métro"
+    },
+    {
+     "language": "en",
+     "text": "Normal métro service"
+    }
+   ]
+  },
+  {
+   "active_periods": {
+    "start": 1796733840,
+    "end": null
+   },
+   "cause": null,
+   "effect": null,
+   "informed_entities": [
+    {
+     "route_short_name": "4"
+    }
+   ],
+   "header_texts": [
+    {
+     "language": "fr",
+     "text": "Votre ligne"
+    },
+    {
+     "language": "en",
+     "text": "Your line"
+    }
+   ],
+   "description_texts": [
+    {
+     "language": "fr",
+     "text": "Service normal du métro"
+    },
+    {
+     "language": "en",
+     "text": "Normal métro service"
+    }
+   ]
+  }
+ ]
+}
