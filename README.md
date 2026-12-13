@@ -69,10 +69,21 @@ Scénarios : `normal`, `orange_inconnu`, `rem_en_panne`, `orange_en_panne`, `ver
 `bleue_rem_en_panne`, `rem_inconnu`, `stm_inconnu`, `tout_inconnu`, `deux_options_touchees`.
 Pour tester une panne simulée : voir `worker/test/` (les scénarios se testent avec `npm test`).
 
-## Version 2 (prévue)
-Le relais offre déjà `/api/reco.txt` : **une phrase**, ex. « PRENDS LE MÉTRO — REM : ralentissement depuis 8 h 12 »
-Avec l'app **Raccourcis** (iPhone) : automatisation « tous les jours de semaine à l'heure choisie » →
-*Obtenir le contenu de l'URL* (`…/api/reco.txt`) → *Afficher la notification*.
+## Version 2 : notification iPhone (seulement quand ça ne va pas)
+
+```
+Raccourcis (automatisation, lun-ven, 8 h 15)
+   └─► Obtenir le contenu de l'URL  …/api/reco.txt
+         └─► Si le texte COMMENCE PAR « AU CHOIX » ──► ne rien faire (silence)
+             Sinon (panne OU pas de données) ───────► Afficher la notification
+```
+
+Réglages importants : **Exécuter immédiatement** (pas « Demander avant d'exécuter »), notifications de Raccourcis autorisées.
+Une source muette n'est jamais « normale » : « Préférence métro/REM » déclenche donc aussi la notification.
+
+Raccourci à l'écran d'accueil : même raccourci, bouton **Partager → Sur l'écran d'accueil**. Un tap = données fraîches, affichées en notification.
+
+Fraîcheur : iOS ne permet pas de rafraîchir en continu en arrière-plan. La page se met à jour à chaque ouverture (puis chaque minute tant qu'elle reste ouverte) ; la notification, à l'heure choisie. Ajoute une 2e automatisation (ex. 8 h 45) pour un 2e contrôle.
 
 ## Limites à connaître
 - La page REM est lue comme une page web : si rem.info change de design, la page affichera « inconnu » (et recommandera le métro) jusqu'à ce qu'on ajuste `parseRem`.
