@@ -285,6 +285,16 @@
  "history": [
   {
    "date": "2026-12-13",
+   "title": "Fiche : textes à jour (le relais vit dans Trajet)",
+   "pr": null
+  },
+  {
+   "date": "2026-12-13",
+   "title": "Fiche : historique à jour",
+   "pr": null
+  },
+  {
+   "date": "2026-12-13",
    "title": "Fiche : reprend la fiche publiée dans Umbrella et ferme les décisions réglées (tout dans Trajet, branché sur Umbrella)",
    "pr": null
   },
@@ -311,9 +321,9 @@
  ],
  "git": {
   "last_human_commit": {
-   "sha": "37b0ace",
+   "sha": "9ca60d6",
    "date": "2026-12-13",
-   "subject": "Fiche : reprend la fiche publiée dans Umbrella et ferme les décisions réglées (tout dans Trajet, branché sur Umbrella)"
+   "subject": "Fiche : textes à jour (le relais vit dans Trajet)"
   }
  }
 }
