@@ -3,33 +3,38 @@
  "id": "trajet",
  "repo": "trajet",
  "name": "Métro ou REM ?",
- "one_liner": "Me dire le matin quel trajet prendre pour aller au bureau : métro ou REM.",
+ "one_liner": "Une page pour téléphone qui dit, chaque matin, s'il vaut mieux prendre le métro ou le REM.",
  "status": "actif",
- "version": "Page v1 en ligne · relais Cloudflare · 243 cas testés",
+ "version": "Version 1 · branchée sur son relais",
  "plan": {
-  "version": 1,
-  "updated_at": "2026-12-13T12:20",
+  "version": 2,
+  "updated_at": "2026-12-13T12:50",
   "updated_by": "Claude",
   "priorities_validated": false,
   "changes": [
    {
     "version": 1,
     "date": "2026-12-13",
-    "summary": "Ajouté au portefeuille ; trajet devient le seul repo du produit (l'ancien repo transit est archivé)."
+    "summary": "« Métro ou REM ? » ajouté au portefeuille. Le travail se poursuit dans le repo Trajet ; l'ancien atelier Transit est archivé."
+   },
+   {
+    "version": 2,
+    "date": "2026-12-13",
+    "summary": "Décision prise : tout vit dans Trajet (page, relais, tests, règles) ; Trajet est branché sur Umbrella."
    }
   ]
  },
  "posture": {
-  "verdict": "S'en servir chaque matin et attendre la première vraie panne",
-  "why": "La page est en ligne et la logique est testée sur 243 combinaisons, mais on n'a vu que l'état normal de la STM : le texte d'une vraie panne reste à valider."
+  "verdict": "Valider sur le terrain",
+  "why": "La version 1 est faite et branchée. Deux choses restent à voir en vrai : comment la STM annonce une vraie panne (on n'a vu que l'état normal) et si les boutons Maps ouvrent la bonne station."
  },
- "doing": "La version 1 est en ligne. Rien n'est en cours de construction.",
- "headline": "La page « Métro ou REM ? » est en ligne. Prochaine étape : vérifier qu'elle lit bien la première vraie panne.",
+ "doing": "La page affiche la recommandation du jour. On attend une vraie panne et un essai sur ton téléphone pour confirmer que tout tient.",
+ "headline": "« Métro ou REM ? » est en ligne en version 1 et tout vit maintenant dans Trajet. Reste à la vérifier avec une vraie panne.",
  "resume": [
-  "Une page pour téléphone dit le matin s'il faut prendre le métro (bleue, orange, verte) ou le REM (bleue jusqu'à Édouard-Montpetit, puis REM).",
-  "Un relais Cloudflare lit l'état de la STM (clé secrète gardée dans Cloudflare) et la page du REM.",
-  "Une source muette donne « pas de données », jamais « normal » ; dans le doute, la page recommande le métro.",
-  "Limite connue : la STM donne l'état par ligne, pas par tronçon, donc une alerte ailleurs sur la bleue la marque perturbée."
+  "La page lit l'état du métro (STM) et du REM, puis affiche une des sept réponses : « Au choix », « Prends le métro », « Prends le REM », ligne bleue perturbée, les deux touchés, ou une préférence quand une source est muette.",
+  "Les règles de décision ont été testées sur 243 combinaisons de pannes ; seul l'état normal a été vu en vrai.",
+  "Le design a été choisi parmi trois maquettes (vert, rouge et mauve). Un compteur d'usage est branché.",
+  "Transit (l'atelier privé) est archivé. Trajet, public, ne contient que la page : le relais et ses tests ne vivent plus que dans Transit."
  ],
  "links": [
   {
@@ -38,52 +43,52 @@
    "kind": "app"
   },
   {
-   "label": "Code sur GitHub",
+   "label": "Code sur GitHub (Trajet)",
    "url": "https://github.com/molivierbergeron/trajet",
    "kind": "code"
   }
  ],
- "app_note": "Page web à ajouter à l'écran d'accueil de l'iPhone depuis Safari.",
+ "app_note": "Page web installable sur l'écran d'accueil du téléphone, qui lit un relais Cloudflare.",
  "phases": [
   {
    "id": "idee",
    "name": "Idée",
-   "goal": "Savoir chaque matin quel trajet prendre sans ouvrir plusieurs apps.",
-   "exit": "Besoin clair : métro ou REM, avec les pannes.",
+   "goal": "Dire quel trajet prendre, métro ou REM, d'un coup d'œil.",
+   "exit": "Besoin clair et règles écrites.",
    "status": "fait"
   },
   {
    "id": "poc",
    "name": "Preuve de concept",
-   "goal": "Lire l'état de la STM et du REM et en tirer une recommandation.",
-   "exit": "Relais et page qui marchent de bout en bout.",
+   "goal": "Une page qui lit vraiment la STM et le REM et décide.",
+   "exit": "Page + relais + règles testées.",
    "status": "fait"
   },
   {
    "id": "proto",
    "name": "Prototype",
-   "goal": "S'en servir chaque matin et voir si la recommandation est juste.",
-   "exit": "Deux semaines d'usage, dont au moins une vraie panne bien lue.",
+   "goal": "Un outil qu'on ouvre tous les matins pendant deux semaines.",
+   "exit": "Deux semaines d'usage réel, dont une vraie panne.",
    "status": "en cours"
   },
   {
    "id": "lancement",
    "name": "Lancement",
-   "goal": "La recommandation arrive toute seule le matin.",
-   "exit": "Notification du matin en place.",
+   "goal": "L'usage est installé dans la routine du matin.",
+   "exit": "—",
    "status": "à venir"
   },
   {
    "id": "amelioration",
    "name": "Amélioration",
-   "goal": "Corriger ce que les vraies pannes révèlent.",
+   "goal": "Ajouter le rappel du matin et corriger ce que l'usage révèle.",
    "exit": "—",
    "status": "à venir"
   },
   {
    "id": "maturite",
    "name": "Maturité",
-   "goal": "Tourner seul.",
+   "goal": "Tourner seul, sans entretien.",
    "exit": "—",
    "status": "à venir"
   }
@@ -91,39 +96,49 @@
  "objectives": [
   {
    "id": "O1",
-   "title": "Une recommandation juste chaque matin",
-   "why": "Une page qui se trompe le jour d'une panne est pire que pas de page.",
+   "title": "Recommander le bon trajet, sans se tromper",
+   "why": "Une mauvaise recommandation un matin de panne fait perdre plus de temps qu'aucun outil.",
    "benefit": "precision",
-   "measure": "Vraies pannes correctement signalées",
-   "now": "Aucune vraie panne vue : seulement l'état normal",
-   "target": "La première vraie panne STM et la première panne REM bien lues",
+   "measure": "Recommandations justes lors de vraies pannes",
+   "now": "243 cas simulés testés ; seul l'état normal vu en vrai",
+   "target": "Une vraie panne lue et recommandée correctement",
    "strategies": [
     {
      "id": "O1.S1",
-     "title": "Valider sur de vraies pannes",
-     "why": "Les tests couvrent 243 combinaisons, mais pas le vrai texte d'une panne STM.",
+     "title": "Vérifier avec de vraies pannes",
+     "why": "Le libellé d'une panne STM n'a jamais été observé.",
      "state": "active",
      "initiatives": [
       {
-       "id": "t-v1",
-       "title": "Mettre la page v1 et le relais en ligne",
+       "id": "tj-regles",
+       "title": "Règles de décision métro / REM",
        "status": "fait",
+       "done_on": "2026-12-13",
        "owner": "ia",
        "benefit": "precision",
        "phase": "poc",
        "effort": "M",
-       "done_on": "2026-12-13",
-       "result": "La page est en ligne sur GitHub Pages et le relais lit la STM et le REM."
+       "result": "Sept réponses possibles, testées sur 243 combinaisons ; une source muette vaut « pas de données », jamais « normal »."
       },
       {
-       "id": "t-panne",
-       "title": "Vérifier la page à la première vraie panne",
+       "id": "tj-panne",
+       "title": "Valider le libellé d'une vraie panne STM",
+       "status": "à faire",
+       "owner": "externe",
+       "benefit": "precision",
+       "phase": "proto",
+       "effort": "S",
+       "detail": "Attend la première vraie panne. À ce moment, comparer la réponse de la page à la réalité et corriger la lecture si besoin."
+      },
+      {
+       "id": "tj-maps",
+       "title": "Vérifier sur ton téléphone que les boutons Maps ouvrent la bonne station",
        "status": "à faire",
        "owner": "marco",
        "benefit": "precision",
        "phase": "proto",
-       "minutes": 5,
-       "detail": "Le jour d'une panne annoncée (STM ou REM), ouvrir la page et noter si elle dit la bonne chose. Si elle se trompe, demander à Claude d'ajuster la lecture."
+       "effort": "XS",
+       "detail": "Un essai de deux minutes : un bouton vise la station de métro McGill, l'autre la station REM McGill."
       }
      ]
     }
@@ -131,28 +146,58 @@
   },
   {
    "id": "O2",
-   "title": "Ne plus avoir à ouvrir la page",
-   "why": "Le but est de savoir quel trajet prendre en partant, sans y penser.",
+   "title": "Un outil qu'on ouvre chaque matin",
+   "why": "Un outil qu'on oublie ne sert à rien : il doit être simple, lisible d'un coup d'œil, et rappeler sa présence.",
    "benefit": "experience",
-   "measure": "Recommandation reçue sans ouvrir la page",
-   "now": "Il faut ouvrir la page",
-   "target": "Une notification les matins de semaine",
+   "measure": "Ouvertures de la page par jour de semaine (compteur)",
+   "now": "Compteur branché, aucune mesure lue encore",
+   "target": "Usage chaque jour de semaine pendant deux semaines",
    "strategies": [
     {
      "id": "O2.S1",
-     "title": "Notification du matin avec Raccourcis",
-     "why": "Le relais fournit déjà une phrase prête à afficher ; l'app Raccourcis de l'iPhone suffit.",
+     "title": "Lisible d'un coup d'œil",
+     "why": "Le matin, on veut une réponse, pas une analyse.",
+     "state": "active",
+     "initiatives": [
+      {
+       "id": "tj-design",
+       "title": "Design de la version 1 (vert, rouge, mauve)",
+       "status": "fait",
+       "done_on": "2026-12-13",
+       "owner": "ia",
+       "benefit": "experience",
+       "phase": "poc",
+       "effort": "M",
+       "result": "Trois directions comparées en maquettes ; la page affiche « Au choix » quand tout va bien et un mauve distinct quand les données manquent."
+      },
+      {
+       "id": "tj-compteur",
+       "title": "Compteur d'usage branché",
+       "status": "fait",
+       "done_on": "2026-12-13",
+       "owner": "ia",
+       "benefit": "usage",
+       "phase": "poc",
+       "effort": "XS",
+       "result": "Le compteur GoatCounter compte les ouvertures de la page."
+      }
+     ]
+    },
+    {
+     "id": "O2.S2",
+     "title": "Venir à toi plutôt qu'attendre que tu ouvres",
+     "why": "Une notification à l'heure du départ évite d'avoir à y penser.",
      "state": "à venir",
      "initiatives": [
       {
-       "id": "t-notif",
-       "title": "Programmer la notification du matin (version 2)",
+       "id": "tj-rappel",
+       "title": "Notification du matin (Raccourcis iPhone)",
        "status": "plus tard",
        "owner": "marco",
        "benefit": "experience",
-       "phase": "lancement",
-       "minutes": 10,
-       "detail": "Dans Raccourcis : automatisation les jours de semaine à l'heure du départ, qui lit la phrase du relais et l'affiche en notification."
+       "phase": "amelioration",
+       "effort": "S",
+       "detail": "Le relais sait déjà fournir une phrase unique. Il reste à créer l'automatisation dans l'app Raccourcis, après deux semaines d'usage."
       }
      ]
     }
@@ -160,27 +205,42 @@
   },
   {
    "id": "O3",
-   "title": "Savoir quand la page ne sait pas",
-   "why": "La page du REM est lue comme une page web : si son design change, la page ne voit plus rien.",
+   "title": "Garder le relais et ses tests en vie",
+   "why": "Le relais (le cerveau du produit) et ses tests ne sont que dans Transit, archivé : plus personne ne peut les modifier simplement.",
    "benefit": "fiabilite",
-   "measure": "Pannes de lecture repérées",
-   "now": "La page affiche « pas de données » et recommande le métro",
-   "target": "Être prévenu quand la lecture du REM casse",
+   "measure": "Le code du relais a une maison active",
+   "now": "Dans Transit (archivé) ; Trajet ne contient que la page",
+   "target": "Le relais et ses tests vivent dans un repo actif",
    "strategies": [
     {
      "id": "O3.S1",
-     "title": "Signaler les sources muettes",
-     "why": "« Pas de données » plusieurs jours de suite veut dire que la lecture est cassée.",
-     "state": "à venir",
+     "title": "Donner une maison au relais",
+     "why": "Sans cela, la première panne de lecture ne pourra pas être corrigée proprement.",
+     "state": "active",
      "initiatives": [
       {
-       "id": "t-alerte-rem",
-       "title": "Prévenir si le REM reste « pas de données » plus d'un jour",
-       "status": "plus tard",
-       "owner": "ia",
+       "id": "tj-maison",
+       "title": "Décider où vit le travail de Trajet, puis y déplacer le relais et ses tests",
+       "status": "fait",
+       "owner": "marco",
        "benefit": "fiabilite",
-       "phase": "amelioration",
-       "effort": "S"
+       "phase": "proto",
+       "effort": "S",
+       "detail": "Trajet est public et ne contient que la page. Le relais n'a aucune clé dans son code (la clé STM vit chez Cloudflare).",
+       "done_on": "2026-12-13",
+       "result": "Tout est dans Trajet : page, relais, tests et règles ; Transit est archivé."
+      },
+      {
+       "id": "tj-branche",
+       "title": "Brancher Trajet sur Umbrella (fiche et règles de travail dans le repo)",
+       "status": "fait",
+       "owner": "ia",
+       "benefit": "usage",
+       "phase": "proto",
+       "effort": "S",
+       "detail": "C'est ce qui évite que Claude travaille sur le produit sans mettre le tableau de bord à jour.",
+       "done_on": "2026-12-13",
+       "result": "Trajet a sa fiche, ses règles Umbrella et le Kit Clarity."
       }
      ]
     }
@@ -192,30 +252,30 @@
  "opportunities": [],
  "next": {
   "type": "toi",
-  "ref": "t-panne",
-  "why": "C'est la seule chose qu'aucun test ne peut prouver : le vrai texte d'une panne."
+  "ref": "tj-panne",
+  "why": "C'est la seule chose qu'aucun test ne peut prouver : le vrai texte d'une panne STM."
  },
  "chain": [
   {
-   "label": "Page en ligne",
+   "label": "Page et relais en ligne",
    "state": "fait",
-   "sub": "",
+   "sub": "version 1",
    "note": ""
   },
   {
-   "label": "Vraie panne bien lue",
-   "state": "en cours",
-   "sub": "attend une panne",
-   "note": ""
-  },
-  {
-   "label": "Notification du matin",
-   "state": "ensuite",
-   "sub": "",
+   "label": "Vraie panne vue",
+   "state": "manquant",
+   "sub": "jamais observée",
    "note": ""
   },
   {
    "label": "Usage quotidien",
+   "state": "ensuite",
+   "sub": "deux semaines",
+   "note": ""
+  },
+  {
+   "label": "Rappel du matin",
    "state": "plus tard",
    "sub": "",
    "note": ""
@@ -225,30 +285,80 @@
  "history": [
   {
    "date": "2026-12-13",
-   "title": "Inscrit trajet dans Umbrella : fiche de statut, Kit Clarity, adresse de la page corrigée",
+   "title": "Export public : mots interdits passés en argument",
    "pr": null
   },
   {
    "date": "2026-12-13",
-   "title": "Ajoute le relais, les tests et la doc : trajet devient la source de vérité",
+   "title": "Retire l'adresse du site (saisie sur le téléphone) et ajoute l'export public",
    "pr": null
   },
   {
    "date": "2026-12-13",
-   "title": "Add files via upload",
+   "title": "Pas de données : « Préférence métro / REM »",
+   "pr": null
+  },
+  {
+   "date": "2026-12-13",
+   "title": "Cartes mauves : « Préférence métro » / « Préférence REM »",
+   "pr": null
+  },
+  {
+   "date": "2026-12-13",
+   "title": "Pas de données sur un trajet : recommander celui qui fonctionne",
    "pr": null
   },
   {
    "date": "2026-12-13",
    "title": "Version 1 : Métro ou REM ?",
    "pr": null
+  },
+  {
+   "date": "2026-12-13",
+   "title": "Version 1 : « Au choix », « Prends le … », rouge et mauve, sans préférence",
+   "pr": null
+  },
+  {
+   "date": "2026-12-13",
+   "title": "Maquettes : option A avec 3 palettes de couleurs",
+   "pr": null
+  },
+  {
+   "date": "2026-12-13",
+   "title": "Maquettes de design v2 (3 directions, 6 situations)",
+   "pr": null
+  },
+  {
+   "date": "2026-12-13",
+   "title": "Brancher la page sur le relais déployé (trajet-check.mo-bergeron.workers.dev)",
+   "pr": null
+  },
+  {
+   "date": "2026-12-13",
+   "title": "Maquettes de 3 options de design et règles de travail (CLAUDE.md)",
+   "pr": null
+  },
+  {
+   "date": "2026-12-13",
+   "title": "Design : « Au choix » quand tout est normal, couleur distincte pour « pas de données »",
+   "pr": null
+  },
+  {
+   "date": "2026-12-13",
+   "title": "Brancher la lecture de l'API STM i3 v2 et le compteur GoatCounter",
+   "pr": null
+  },
+  {
+   "date": "2026-12-13",
+   "title": "Version 1 : page « Métro ou REM ? », relais Cloudflare et tests",
+   "pr": null
   }
  ],
  "git": {
   "last_human_commit": {
-   "sha": "a005c27",
+   "sha": "2ac15e5",
    "date": "2026-12-13",
-   "subject": "Inscrit trajet dans Umbrella : fiche de statut, Kit Clarity, adresse de la page corrigée"
+   "subject": "Export public : mots interdits passés en argument"
   }
  }
 }
