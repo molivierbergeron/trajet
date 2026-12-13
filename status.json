@@ -34,7 +34,7 @@
   "La page lit l'état du métro (STM) et du REM, puis affiche une des sept réponses : « Au choix », « Prends le métro », « Prends le REM », ligne bleue perturbée, les deux touchés, ou une préférence quand une source est muette.",
   "Les règles de décision ont été testées sur 243 combinaisons de pannes ; seul l'état normal a été vu en vrai.",
   "Le design a été choisi parmi trois maquettes (vert, rouge et mauve). Un compteur d'usage est branché.",
-  "Transit (l'atelier privé) est archivé. Trajet, public, ne contient que la page : le relais et ses tests ne vivent plus que dans Transit."
+  "Tout vit maintenant dans Trajet (public) : la page, le relais et ses tests, la fiche et les règles de travail. Aucune clé ni adresse dans le dépôt ; Transit est archivé."
  ],
  "links": [
   {
@@ -206,10 +206,10 @@
   {
    "id": "O3",
    "title": "Garder le relais et ses tests en vie",
-   "why": "Le relais (le cerveau du produit) et ses tests ne sont que dans Transit, archivé : plus personne ne peut les modifier simplement.",
+   "why": "Le relais est le cerveau du produit : il doit vivre dans un repo actif pour qu'on puisse corriger la lecture à la première panne.",
    "benefit": "fiabilite",
    "measure": "Le code du relais a une maison active",
-   "now": "Dans Transit (archivé) ; Trajet ne contient que la page",
+   "now": "Dans Trajet, avec ses tests (32 réussis)",
    "target": "Le relais et ses tests vivent dans un repo actif",
    "strategies": [
     {
@@ -226,7 +226,7 @@
        "benefit": "fiabilite",
        "phase": "proto",
        "effort": "S",
-       "detail": "Trajet est public et ne contient que la page. Le relais n'a aucune clé dans son code (la clé STM vit chez Cloudflare).",
+       "detail": "Choisi le 13 déc. : tout dans Trajet. Le relais n'a aucune clé dans son code (la clé STM vit chez Cloudflare).",
        "done_on": "2026-12-13",
        "result": "Tout est dans Trajet : page, relais, tests et règles ; Transit est archivé."
       },
