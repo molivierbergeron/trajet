@@ -45,8 +45,8 @@ Le fichier `worker/worker.js` (fonction `decide`) contient cette logique ; `npm 
 5. Test : ouvre `https://…workers.dev/api/reco.txt` dans Safari : tu dois lire une phrase.
 
 ### 2. La page (GitHub Pages)
-Dépôt GitHub → **Settings → Pages → Deploy from a branch → `main` / dossier `/docs`**.
-L'adresse sera `https://TONNOM.github.io/transit/`.
+Dépôt GitHub → **Settings → Pages → Deploy from a branch → `main` / dossier `/` (racine)**.
+L'adresse est `https://molivierbergeron.github.io/trajet/`.
 
 ### 3. Sur l'écran d'accueil de l'iPhone
 1. Ouvre l'adresse dans **Safari**. 2. Touche **Partager** (carré avec une flèche). 3. **Sur l'écran d'accueil** → **Ajouter**.

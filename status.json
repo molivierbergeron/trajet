@@ -1,0 +1,254 @@
+{
+ "schema": 4,
+ "id": "trajet",
+ "repo": "trajet",
+ "name": "Métro ou REM ?",
+ "one_liner": "Me dire le matin quel trajet prendre pour aller au bureau : métro ou REM.",
+ "status": "actif",
+ "version": "Page v1 en ligne · relais Cloudflare · 243 cas testés",
+ "plan": {
+  "version": 1,
+  "updated_at": "2026-12-13T12:20",
+  "updated_by": "Claude",
+  "priorities_validated": false,
+  "changes": [
+   {
+    "version": 1,
+    "date": "2026-12-13",
+    "summary": "Ajouté au portefeuille ; trajet devient le seul repo du produit (l'ancien repo transit est archivé)."
+   }
+  ]
+ },
+ "posture": {
+  "verdict": "S'en servir chaque matin et attendre la première vraie panne",
+  "why": "La page est en ligne et la logique est testée sur 243 combinaisons, mais on n'a vu que l'état normal de la STM : le texte d'une vraie panne reste à valider."
+ },
+ "doing": "La version 1 est en ligne. Rien n'est en cours de construction.",
+ "headline": "La page « Métro ou REM ? » est en ligne. Prochaine étape : vérifier qu'elle lit bien la première vraie panne.",
+ "resume": [
+  "Une page pour téléphone dit le matin s'il faut prendre le métro (bleue, orange, verte) ou le REM (bleue jusqu'à Édouard-Montpetit, puis REM).",
+  "Un relais Cloudflare lit l'état de la STM (clé secrète gardée dans Cloudflare) et la page du REM.",
+  "Une source muette donne « pas de données », jamais « normal » ; dans le doute, la page recommande le métro.",
+  "Limite connue : la STM donne l'état par ligne, pas par tronçon, donc une alerte ailleurs sur la bleue la marque perturbée."
+ ],
+ "links": [
+  {
+   "label": "Ouvrir la page",
+   "url": "https://molivierbergeron.github.io/trajet/",
+   "kind": "app"
+  },
+  {
+   "label": "Code sur GitHub",
+   "url": "https://github.com/molivierbergeron/trajet",
+   "kind": "code"
+  }
+ ],
+ "app_note": "Page web à ajouter à l'écran d'accueil de l'iPhone depuis Safari.",
+ "phases": [
+  {
+   "id": "idee",
+   "name": "Idée",
+   "goal": "Savoir chaque matin quel trajet prendre sans ouvrir plusieurs apps.",
+   "exit": "Besoin clair : métro ou REM, avec les pannes.",
+   "status": "fait"
+  },
+  {
+   "id": "poc",
+   "name": "Preuve de concept",
+   "goal": "Lire l'état de la STM et du REM et en tirer une recommandation.",
+   "exit": "Relais et page qui marchent de bout en bout.",
+   "status": "fait"
+  },
+  {
+   "id": "proto",
+   "name": "Prototype",
+   "goal": "S'en servir chaque matin et voir si la recommandation est juste.",
+   "exit": "Deux semaines d'usage, dont au moins une vraie panne bien lue.",
+   "status": "en cours"
+  },
+  {
+   "id": "lancement",
+   "name": "Lancement",
+   "goal": "La recommandation arrive toute seule le matin.",
+   "exit": "Notification du matin en place.",
+   "status": "à venir"
+  },
+  {
+   "id": "amelioration",
+   "name": "Amélioration",
+   "goal": "Corriger ce que les vraies pannes révèlent.",
+   "exit": "—",
+   "status": "à venir"
+  },
+  {
+   "id": "maturite",
+   "name": "Maturité",
+   "goal": "Tourner seul.",
+   "exit": "—",
+   "status": "à venir"
+  }
+ ],
+ "objectives": [
+  {
+   "id": "O1",
+   "title": "Une recommandation juste chaque matin",
+   "why": "Une page qui se trompe le jour d'une panne est pire que pas de page.",
+   "benefit": "precision",
+   "measure": "Vraies pannes correctement signalées",
+   "now": "Aucune vraie panne vue : seulement l'état normal",
+   "target": "La première vraie panne STM et la première panne REM bien lues",
+   "strategies": [
+    {
+     "id": "O1.S1",
+     "title": "Valider sur de vraies pannes",
+     "why": "Les tests couvrent 243 combinaisons, mais pas le vrai texte d'une panne STM.",
+     "state": "active",
+     "initiatives": [
+      {
+       "id": "t-v1",
+       "title": "Mettre la page v1 et le relais en ligne",
+       "status": "fait",
+       "owner": "ia",
+       "benefit": "precision",
+       "phase": "poc",
+       "effort": "M",
+       "done_on": "2026-12-13",
+       "result": "La page est en ligne sur GitHub Pages et le relais lit la STM et le REM."
+      },
+      {
+       "id": "t-panne",
+       "title": "Vérifier la page à la première vraie panne",
+       "status": "à faire",
+       "owner": "marco",
+       "benefit": "precision",
+       "phase": "proto",
+       "minutes": 5,
+       "detail": "Le jour d'une panne annoncée (STM ou REM), ouvrir la page et noter si elle dit la bonne chose. Si elle se trompe, demander à Claude d'ajuster la lecture."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "O2",
+   "title": "Ne plus avoir à ouvrir la page",
+   "why": "Le but est de savoir quel trajet prendre en partant, sans y penser.",
+   "benefit": "experience",
+   "measure": "Recommandation reçue sans ouvrir la page",
+   "now": "Il faut ouvrir la page",
+   "target": "Une notification les matins de semaine",
+   "strategies": [
+    {
+     "id": "O2.S1",
+     "title": "Notification du matin avec Raccourcis",
+     "why": "Le relais fournit déjà une phrase prête à afficher ; l'app Raccourcis de l'iPhone suffit.",
+     "state": "à venir",
+     "initiatives": [
+      {
+       "id": "t-notif",
+       "title": "Programmer la notification du matin (version 2)",
+       "status": "plus tard",
+       "owner": "marco",
+       "benefit": "experience",
+       "phase": "lancement",
+       "minutes": 10,
+       "detail": "Dans Raccourcis : automatisation les jours de semaine à l'heure du départ, qui lit la phrase du relais et l'affiche en notification."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "O3",
+   "title": "Savoir quand la page ne sait pas",
+   "why": "La page du REM est lue comme une page web : si son design change, la page ne voit plus rien.",
+   "benefit": "fiabilite",
+   "measure": "Pannes de lecture repérées",
+   "now": "La page affiche « pas de données » et recommande le métro",
+   "target": "Être prévenu quand la lecture du REM casse",
+   "strategies": [
+    {
+     "id": "O3.S1",
+     "title": "Signaler les sources muettes",
+     "why": "« Pas de données » plusieurs jours de suite veut dire que la lecture est cassée.",
+     "state": "à venir",
+     "initiatives": [
+      {
+       "id": "t-alerte-rem",
+       "title": "Prévenir si le REM reste « pas de données » plus d'un jour",
+       "status": "plus tard",
+       "owner": "ia",
+       "benefit": "fiabilite",
+       "phase": "amelioration",
+       "effort": "S"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "decisions": [],
+ "packages": [],
+ "opportunities": [],
+ "next": {
+  "type": "toi",
+  "ref": "t-panne",
+  "why": "C'est la seule chose qu'aucun test ne peut prouver : le vrai texte d'une panne."
+ },
+ "chain": [
+  {
+   "label": "Page en ligne",
+   "state": "fait",
+   "sub": "",
+   "note": ""
+  },
+  {
+   "label": "Vraie panne bien lue",
+   "state": "en cours",
+   "sub": "attend une panne",
+   "note": ""
+  },
+  {
+   "label": "Notification du matin",
+   "state": "ensuite",
+   "sub": "",
+   "note": ""
+  },
+  {
+   "label": "Usage quotidien",
+   "state": "plus tard",
+   "sub": "",
+   "note": ""
+  }
+ ],
+ "evolutions": [],
+ "history": [
+  {
+   "date": "2026-12-13",
+   "title": "Inscrit trajet dans Umbrella : fiche de statut, Kit Clarity, adresse de la page corrigée",
+   "pr": null
+  },
+  {
+   "date": "2026-12-13",
+   "title": "Ajoute le relais, les tests et la doc : trajet devient la source de vérité",
+   "pr": null
+  },
+  {
+   "date": "2026-12-13",
+   "title": "Add files via upload",
+   "pr": null
+  },
+  {
+   "date": "2026-12-13",
+   "title": "Version 1 : Métro ou REM ?",
+   "pr": null
+  }
+ ],
+ "git": {
+  "last_human_commit": {
+   "sha": "a005c27",
+   "date": "2026-12-13",
+   "subject": "Inscrit trajet dans Umbrella : fiche de statut, Kit Clarity, adresse de la page corrigée"
+  }
+ }
+}
