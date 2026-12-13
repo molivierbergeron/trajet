@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Métro ou REM ?</title>
+<meta name="description" content="Quel trajet prendre ce matin : métro ou REM ?">
+<meta name="theme-color" content="#0b3d6b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Métro ou REM">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="top">
+    <h1>Métro ou REM&nbsp;?</h1>
+    <button id="refresh" class="icon-btn" type="button" aria-label="Actualiser">↻</button>
+  </header>
+
+  <section id="answer" class="answer level-loading" aria-live="polite">
+    <p class="answer-kicker" id="kicker">Chargement…</p>
+    <p class="answer-main" id="headline">…</p>
+    <p class="answer-why" id="reason"></p>
+  </section>
+
+  <p id="updated" class="updated" aria-live="polite">Dernière mise à jour : …</p>
+
+  <details class="card" id="more">
+    <summary>État des lignes</summary>
+    <div id="segments" class="segments"></div>
+    <ul id="details" class="more-notes"></ul>
+  </details>
+
+  <section class="maps" aria-label="Vérifier dans Google Maps">
+    <a id="map-metro" class="btn" target="_blank" rel="noopener">
+      <span class="btn-title">Option 1 · Métro</span><span class="btn-sub">Ouvrir dans Google Maps</span></a>
+    <a id="map-rem" class="btn" target="_blank" rel="noopener">
+      <span class="btn-title">Option 2 · REM</span><span class="btn-sub">Ouvrir dans Google Maps</span></a>
+  </section>
+
+  <p class="home-line"><button id="home-btn" type="button">Adresse de départ</button> <span>(gardée seulement sur ce téléphone)</span></p>
+
+  <footer>Sources : STM (métro) et rem.info (REM). Si une source ne répond pas, la page affiche « pas de données », jamais « normal ».</footer>
+</main>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
