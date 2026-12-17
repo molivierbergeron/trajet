@@ -20,4 +20,13 @@ window.CONFIG = {
 
   // Au-delà de ce nombre de minutes, on avertit que les données sont vieilles.
   staleMinutes: 5,
+
+  // Sources de vérité : les pages officielles d'état du service que le relais lit.
+  // `name` doit correspondre au nom que le relais donne à la source (« STM », « REM »).
+  sources: [
+    { name: 'STM', label: 'STM · métro', covers: 'Lignes bleue, orange et verte',
+      url: 'https://www.stm.info/etat-du-service' },
+    { name: 'REM', label: 'REM', covers: 'Édouard-Montpetit → McGill',
+      url: 'https://rem.info/fr/se-deplacer/etat-du-service' },
+  ],
 };
