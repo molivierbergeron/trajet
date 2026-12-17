@@ -7,8 +7,8 @@
  "status": "actif",
  "version": "Version 1 · branchée sur son relais",
  "plan": {
-  "version": 4,
-  "updated_at": "2026-12-13T17:58",
+  "version": 5,
+  "updated_at": "2026-12-17T09:51",
   "updated_by": "Claude",
   "priorities_validated": false,
   "changes": [
@@ -31,6 +31,11 @@
     "date": "2026-12-13",
     "summary": "Les deux boutons Maps donnaient les mêmes trajets : remplacés par un seul bouton « Voir les trajets ».",
     "version": 4
+   },
+   {
+    "version": 5,
+    "date": "2026-12-17",
+    "summary": "Nouvelle section « Sources de vérité » : liens vers les pages officielles STM et REM, avec l'heure de lecture."
    }
   ]
  },
@@ -44,7 +49,8 @@
   "La page lit l'état du métro (STM) et du REM, puis affiche une des sept réponses : « Au choix », « Prends le métro », « Prends le REM », ligne bleue perturbée, les deux touchés, ou une préférence quand une source est muette.",
   "Les règles de décision ont été testées sur 243 combinaisons de pannes ; seul l'état normal a été vu en vrai.",
   "Le design a été choisi parmi trois maquettes (vert, rouge et mauve). Un compteur d'usage est branché.",
-  "Tout vit maintenant dans Trajet (public) : la page, le relais et ses tests, la fiche et les règles de travail. Aucune clé ni adresse dans le dépôt ; Transit est archivé."
+  "Tout vit maintenant dans Trajet (public) : la page, le relais et ses tests, la fiche et les règles de travail. Aucune clé ni adresse dans le dépôt ; Transit est archivé.",
+  "Depuis le 17 déc., la section « Sources de vérité » permet d'ouvrir les pages officielles STM et REM sur lesquelles repose la réponse, avec l'heure où le relais les a lues."
  ],
  "links": [
   {
@@ -150,6 +156,17 @@
        "effort": "XS",
        "done_on": "2026-12-13",
        "result": "Ton essai l'a montré : deux boutons (métro, REM) donnaient exactement les mêmes trajets. Remplacés par un seul bouton qui laisse Google Maps proposer métro et REM en direct."
+      },
+      {
+       "id": "tj-sources",
+       "title": "Sources de vérité accessibles depuis la page",
+       "status": "fait",
+       "done_on": "2026-12-17",
+       "owner": "ia",
+       "benefit": "precision",
+       "phase": "proto",
+       "effort": "XS",
+       "result": "Une section « Sources de vérité » ouvre la page officielle d'état du service de la STM et celle du REM, et dit à quelle heure le relais les a lues (ou pourquoi il n'a pas pu)."
       }
      ]
     }
@@ -295,9 +312,19 @@
  "evolutions": [],
  "history": [
   {
+   "date": "2026-12-17",
+   "pr": null,
+   "title": "Sources de vérité : liens vers les pages officielles STM et REM"
+  },
+  {
    "date": "2026-12-13",
    "pr": null,
-   "title": "Un seul bouton Maps « Voir les trajets » (les deux donnaient les mêmes trajets)"
+   "title": "Style Pilot : l'étiquette PRESS PLAY devient TO DO"
+  },
+  {
+   "date": "2026-12-13",
+   "pr": null,
+   "title": "Un seul bouton Maps « Voir les trajets »"
   },
   {
    "date": "2026-12-13",
@@ -306,35 +333,35 @@
   },
   {
    "date": "2026-12-13",
-   "title": "Brancher Trajet sur Umbrella : fiche de suivi, règle Umbrella, kit Clarity",
-   "pr": null
+   "pr": null,
+   "title": "Brancher Trajet sur Umbrella : fiche de suivi, règle Umbrella, kit Clarity"
   },
   {
    "date": "2026-12-13",
-   "title": "README : mode d'emploi de la notification iPhone",
-   "pr": null
+   "pr": null,
+   "title": "README : mode d'emploi de la notification iPhone"
   },
   {
    "date": "2026-12-13",
-   "title": "Ajoute le relais, les tests et la doc : trajet devient la source de vérité",
-   "pr": null
+   "pr": null,
+   "title": "Ajoute le relais, les tests et la doc : trajet devient la source de vérité"
   },
   {
    "date": "2026-12-13",
-   "title": "Add files via upload",
-   "pr": null
+   "pr": null,
+   "title": "Add files via upload"
   },
   {
    "date": "2026-12-13",
-   "title": "Version 1 : Métro ou REM ?",
-   "pr": null
+   "pr": null,
+   "title": "Version 1 : Métro ou REM ?"
   }
  ],
  "git": {
   "last_human_commit": {
-   "sha": "bde3087",
-   "date": "2026-12-13",
-   "subject": "Fiche Trajet : alignée sur le tableau de bord (v3)"
+   "sha": "8818611",
+   "date": "2026-12-17",
+   "subject": "Sources de vérité : liens vers les pages officielles STM et REM"
   }
  }
 }

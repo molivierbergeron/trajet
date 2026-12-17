@@ -94,7 +94,44 @@
       });
       seg.appendChild(wrap);
     });
+    renderSources(reco);
     tick();
+  }
+
+  // Sources de vérité : un lien vers chaque page officielle, avec ce que le relais en a lu.
+  function renderSources(reco) {
+    var box = $('sources'); box.textContent = '';
+    var got = reco.sources || [];
+    var simulated = got.some(function (x) { return x.name === 'SIMULATION'; });
+    (C.sources || []).forEach(function (src) {
+      var info = got.filter(function (x) { return x.name === src.name; })[0];
+      var row = el('div', 'src-row');
+      var name = el('span', 'src-name');
+      var a = el('a', null, src.label + ' ↗');
+      a.href = src.url; a.target = '_blank'; a.rel = 'noopener';
+      name.appendChild(a);
+      name.appendChild(el('span', 'src-detail', src.covers));
+      var pill;
+      if (simulated) {
+        name.appendChild(el('span', 'src-detail', 'Panne simulée : cette source n\'a pas été lue'));
+        pill = el('span', 'pill unknown', 'Simulation');
+      } else if (info && info.ok) {
+        var when = info.fetchedAt ? 'Lue à ' + fmtTime(new Date(info.fetchedAt)) : 'Lue';
+        if (info.asOf) when += ' · état publié à ' + fmtTime(new Date(info.asOf));
+        name.appendChild(el('span', 'src-detail', when));
+        pill = el('span', 'pill ok', '✓ Lue');
+      } else {
+        var why = info ? (info.error || 'réponse illisible') : 'aucune donnée reçue du relais';
+        name.appendChild(el('span', 'src-detail', 'Pas lue : ' + why));
+        pill = el('span', 'pill unknown', STATE_TEXT.unknown);
+      }
+      row.appendChild(name);
+      row.appendChild(pill);
+      box.appendChild(row);
+    });
+    var raw = $('raw-link');
+    raw.parentNode.hidden = !configured;
+    if (configured) raw.href = api + '/api/reco';
   }
 
   function tick() {

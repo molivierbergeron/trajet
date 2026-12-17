@@ -99,3 +99,13 @@ footer { margin-top: 20px; font-size: .8rem; color: var(--muted); }
 
 .home-line { margin: 16px 2px 0; font-size: .85rem; color: var(--muted); }
 .home-line button { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--text); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+
+/* Sources de vérité */
+.src-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.src-row:first-child { border-top: 0; }
+.src-name { font-size: .98rem; font-weight: 700; }
+.src-name a { color: inherit; }
+.src-detail { display: block; font-size: .85rem; font-weight: 400; color: var(--muted); }
+.src-raw { margin: 8px 0 0; font-size: .85rem; }
+.src-raw a { color: var(--muted); }
+.src-raw[hidden] { display: none; }
